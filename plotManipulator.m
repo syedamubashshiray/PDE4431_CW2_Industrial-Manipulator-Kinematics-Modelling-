@@ -10,30 +10,33 @@ function plotManipulator(q, dh_params, obj_status, held_id, floor_objs, shelf_po
     end
 
     cla; hold on; grid on; axis equal;
-    % Theme: Cool Slate Grey background
-    set(gca, 'Color', [0.27, 0.31, 0.35], 'GridColor', [0.5, 0.5, 0.5], 'TextColor', [0.9, 0.9, 0.9]);
-    set(gcf, 'Color', [0.27, 0.31, 0.35]);
+
+    % Theme: Deep Navy background
+    bg_color = [0.15, 0.18, 0.22];
+    set(gca, 'Color', bg_color, 'GridColor', [0.3, 0.35, 0.4], ...
+             'XColor', [0.8, 0.8, 0.8], 'YColor', [0.8, 0.8, 0.8], 'ZColor', [0.8, 0.8, 0.8]);
+    set(gcf, 'Color', bg_color);
 
     xlim([-1.0, 1.0]); ylim([-1.0, 1.0]); zlim([0.0, 1.2]);
     view(3); xlabel('X [m]'); ylabel('Y [m]'); zlabel('Z [m]');
 
-    % Minimal floor plane (soft grey)
+    % Minimal floor plane (subtle)
     [Xg, Yg] = meshgrid(-1.0:0.5:1.0, -1.0:0.5:1.0);
-    surf(Xg, Yg, zeros(size(Xg)), 'FaceColor', [0.35, 0.4, 0.45], 'EdgeColor', [0.5, 0.5, 0.5], 'FaceAlpha', 0.4);
+    surf(Xg, Yg, zeros(size(Xg)), 'FaceColor', [0.2, 0.25, 0.3], 'EdgeColor', [0.3, 0.35, 0.4], 'FaceAlpha', 0.3);
 
-    % Minimalist Shelves (Pastel)
-    shelf_colors = {[0.9, 0.7, 0.7], [0.7, 0.9, 0.7], [0.7, 0.7, 0.9]};
+    % Minimalist Shelves (Muted Pastel)
+    shelf_colors = {[0.6, 0.4, 0.4], [0.4, 0.6, 0.4], [0.4, 0.4, 0.6]};
     for s = 1:size(shelf_poss, 1)
         sp = shelf_poss(s, :);
         [Xs, Ys] = meshgrid(sp(1)-0.1:0.2:sp(1)+0.1, sp(2)-0.1:0.2:sp(2)+0.1);
-        surf(Xs, Ys, ones(size(Xs))*sp(3), 'FaceColor', shelf_colors{s}, 'EdgeColor', 'none', 'FaceAlpha', 0.9);
+        surf(Xs, Ys, ones(size(Xs))*sp(3), 'FaceColor', shelf_colors{s}, 'EdgeColor', 'none', 'FaceAlpha', 0.8);
     end
 
-    % Manipulator: Sleek lines (Titanium joints, Charcoal links)
-    plot3(X, Y, Z, '-o', 'LineWidth', 4, 'MarkerSize', 8, ...
-          'MarkerFaceColor', [0.8, 0.8, 0.8], 'Color', [0.9, 0.9, 0.9]);
+    % Manipulator: Bright lines for contrast against Navy
+    plot3(X, Y, Z, '-o', 'LineWidth', 3, 'MarkerSize', 6, ...
+          'MarkerFaceColor', [1, 1, 1], 'Color', [0.9, 0.9, 0.9]);
     % EE
-    plot3(X(end), Y(end), Z(end), 'p', 'MarkerSize', 14, 'MarkerFaceColor', [1, 0.85, 0.5], 'MarkerEdgeColor', 'none');
+    plot3(X(end), Y(end), Z(end), 'p', 'MarkerSize', 12, 'MarkerFaceColor', [1, 0.9, 0.6], 'MarkerEdgeColor', 'none');
 
     hold off;
 end
