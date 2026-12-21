@@ -15,7 +15,7 @@ axis(ax, 'equal');
 xlim(ax, [-0.6 0.7]); ylim(ax, [-0.6 0.7]); zlim(ax, [0 1.0]);
 view(ax, 3);
 xlabel(ax, 'X [m]'); ylabel(ax, 'Y [m]'); zlabel(ax, 'Z [m]');
-title(ax, 'PDE4431 Industrial Manipulator-Kinematics Modelling', 'Color', [0.9 0.9 0.9]);
+title(ax, 'PDE4431 Industrial Manipulator Kinematics Modelling', 'Color', [0.9 0.9 0.9]);
 
 % Shelves
 colors = [0.9 0.7 0.7; 0.7 0.9 0.7; 0.7 0.7 0.9];
@@ -29,17 +29,6 @@ end
 % Robot arm
 plot3(ax, P(:,1), P(:,2), P(:,3), '-o', 'LineWidth', 4, 'MarkerSize', 7, ...
     'Color', [0.9 0.9 0.9], 'MarkerFaceColor', [0.7 0.7 0.7]);
-
-% Prismatic joint: fixed sleeve with a rod sliding out of it
-d = norm(P(3,:) - P(2,:));
-u = (P(3,:) - P(2,:))/d;
-sleeve = P(2,:) + 0.06*u;
-plot3(ax, [sleeve(1) P(3,1)], [sleeve(2) P(3,2)], [sleeve(3) P(3,3)], ...
-    'Color', [1 0.3 0.3], 'LineWidth', 4);
-plot3(ax, [P(2,1) sleeve(1)], [P(2,2) sleeve(2)], [P(2,3) sleeve(3)], ...
-    'Color', [0.7 0.1 0.1], 'LineWidth', 12);
-text(ax, P(3,1), P(3,2), P(3,3) - 0.05, sprintf('Prismatic d2 = %.2f m', d), ...
-    'Color', [1 0.6 0.6], 'FontWeight', 'bold');
 
 % Gripper: two jaws hanging below the end effector
 heading = atan2(ee(2), ee(1));
