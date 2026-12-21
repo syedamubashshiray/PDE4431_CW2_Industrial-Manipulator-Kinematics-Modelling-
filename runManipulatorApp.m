@@ -177,7 +177,7 @@ function plotManipulatorCustom(ax, q, dh_params, obj_status, held_id, floor_objs
     end
 
     cla(ax); hold(ax, 'on'); grid(ax, 'on'); axis(ax, 'equal');
-    set(ax, 'Color', [0.27, 0.31, 0.35], 'GridColor', [0.5, 0.5, 0.5], 'TextColor', [0.9, 0.9, 0.9]);
+    set(ax, 'Color', [0.27, 0.31, 0.35], 'GridColor', [0.5, 0.5, 0.5], 'XColor', [0.9, 0.9, 0.9], 'YColor', [0.9, 0.9, 0.9], 'ZColor', [0.9, 0.9, 0.9]);
 
     xlim(ax, [-1.0, 1.0]); ylim(ax, [-1.0, 1.0]); zlim(ax, [0.0, 1.2]);
     view(ax, 3); xlabel(ax, 'X [m]'); ylabel(ax, 'Y [m]'); zlabel(ax, 'Z [m]');
