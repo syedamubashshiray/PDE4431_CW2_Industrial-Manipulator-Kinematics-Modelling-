@@ -80,6 +80,10 @@ The manipulator uses the standard **Denavit–Hartenberg (D-H)** convention to d
 ---
 
 ## 5. Demonstration Video
-Watch the full simulation and pick-and-place demonstration on YouTube:
 
 - **[Watch the YouTube Video Demonstration](https://youtu.be/9SqVKAr8ByE?si=CTCuhhkFG3pZRC_S)**
+
+## 6. Repository Link
+
+- "https://github.com/syedamubashshiray/PDE4431_CW2_Industrial-Manipulator-Kinematics-Modelling-.git"
+
